@@ -3,47 +3,56 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Feke András – Webfejlesztő &amp; Rendszertervező</title>
-    <meta name="description" content="Feke András portfóliója – Modern webalkalmazások, egyedi admin rendszerek és üzleti weboldalak fejlesztése.">
+    <title>Feke András – Oktató &amp; Webfejlesztő</title>
+    <meta name="description" content="Feke András portfóliója – Oktató a Hódmezővásárhelyi SZC Szentesi Pollák Antal Technikumban, webalkalmazások és digitális projektek fejlesztője.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0b0f14;
-            --surface: #121821;
-            --surface-2: #18202c;
-            --border: rgba(255, 255, 255, 0.09);
-            --text: #eef2f6;
-            --muted: #93a1b5;
-            --accent: #eab308;
-            --accent-soft: rgba(234, 179, 8, 0.14);
+            --bg: #070b14;
+            --surface: #0f172a;
+            --surface-2: #162038;
+            --border: rgba(148, 163, 184, 0.14);
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-2: #818cf8;
+            --accent-soft: rgba(56, 189, 248, 0.12);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background: radial-gradient(circle at 20% 0%, rgba(234, 179, 8, 0.08), transparent 40%), var(--bg);
+            background:
+                radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.12), transparent 42%),
+                radial-gradient(circle at 85% 10%, rgba(129, 140, 248, 0.10), transparent 38%),
+                var(--bg);
             color: var(--text);
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
         }
         a { color: inherit; text-decoration: none; }
-        .wrap { max-width: 880px; margin: 0 auto; padding: 48px 20px 72px; }
+        .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px 72px; }
         .nav {
             display: flex; align-items: center; justify-content: space-between;
             padding-bottom: 48px;
         }
-        .brand { font-weight: 700; font-size: 1rem; letter-spacing: -0.02em; }
-        .brand span { color: var(--accent); }
-        .nav-links { display: flex; gap: 18px; font-size: 0.875rem; color: var(--muted); }
+        .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
+        .brand span {
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links { display: flex; gap: 20px; font-size: 0.875rem; color: var(--muted); }
         .nav-links a:hover { color: var(--text); }
 
-        .hero { padding: 24px 0 48px; }
+        .hero { padding: 20px 0 48px; }
         .badge {
             display: inline-flex; align-items: center; gap: 8px;
-            font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em;
             color: var(--accent); background: var(--accent-soft);
-            padding: 6px 12px; border-radius: 999px;
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            padding: 6px 14px; border-radius: 999px;
         }
         .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
         h1 {
@@ -51,26 +60,30 @@
             font-size: clamp(2rem, 5vw, 3rem);
             font-weight: 700;
             letter-spacing: -0.03em;
-            line-height: 1.12;
+            line-height: 1.14;
         }
         .lead {
             margin-top: 16px;
-            max-width: 600px;
-            font-size: 1.05rem;
+            max-width: 660px;
+            font-size: 1.04rem;
             color: var(--muted);
         }
+        .lead strong { color: var(--text); font-weight: 600; }
         .cta-row { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
         .btn {
             display: inline-flex; align-items: center; gap: 8px;
             padding: 12px 20px; border-radius: 10px;
             font-size: 0.9rem; font-weight: 600; transition: 0.18s ease;
         }
-        .btn-primary { background: var(--accent); color: #11161d; }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+            color: #06101f;
+        }
         .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
         .btn-ghost {
             background: var(--surface); border: 1px solid var(--border); color: var(--text);
         }
-        .btn-ghost:hover { border-color: rgba(255,255,255,0.25); background: var(--surface-2); }
+        .btn-ghost:hover { border-color: rgba(56, 189, 248, 0.45); background: var(--surface-2); }
 
         .section-title {
             margin-top: 48px; margin-bottom: 18px;
@@ -79,13 +92,15 @@
         }
         .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
         .card {
+            display: flex; flex-direction: column; justify-content: space-between;
             background: var(--surface); border: 1px solid var(--border);
             border-radius: 16px; padding: 22px; transition: 0.18s ease;
         }
-        .card:hover { border-color: rgba(234, 179, 8, 0.35); transform: translateY(-2px); }
-        .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .card:hover { border-color: rgba(56, 189, 248, 0.4); transform: translateY(-2px); }
+        .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
         .card h3 { font-size: 1.05rem; font-weight: 600; }
         .tag {
+            flex-shrink: 0;
             font-size: 0.7rem; font-weight: 600; color: var(--accent);
             background: var(--accent-soft); padding: 3px 9px; border-radius: 999px;
         }
@@ -93,6 +108,9 @@
         .card-link {
             display: inline-flex; align-items: center; gap: 6px;
             margin-top: 16px; font-size: 0.85rem; font-weight: 600; color: var(--accent);
+        }
+        .card-meta {
+            margin-top: 16px; font-size: 0.8rem; font-weight: 500; color: var(--accent-2);
         }
 
         .skills { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -133,11 +151,13 @@
         </header>
 
         <section class="hero">
-            <span class="badge"><span class="badge-dot"></span> Elérhető új projektekre</span>
-            <h1>Modern weboldalak és egyedi webalkalmazások.</h1>
+            <span class="badge"><span class="badge-dot"></span> Hódmezővásárhelyi SZC Szentesi Pollák Antal Technikum · Oktató</span>
+            <h1>Oktatás, digitális projektek és modern webfejlesztés.</h1>
             <p class="lead">
-                Feke András vagyok. Teljes körű üzleti weboldalak, többnyelvű rendszerek,
-                egyedi adminisztrációs felületek és automatizált folyamatok tervezésével és fejlesztésével foglalkozom.
+                <strong>Feke András</strong> vagyok, jelenleg oktatóként dolgozom a
+                <strong>Hódmezővásárhelyi SZC Szentesi Pollák Antal Technikumban</strong>.
+                Az oktatás mellett aktívan részt veszek iskolai és külső webes projektek fejlesztésében —
+                az e-tablótól és belső rendszerektől a többnyelvű üzleti alkalmazásokig.
             </p>
             <div class="cta-row">
                 <a href="mailto:feke13@gmail.com" class="btn btn-primary">Írj nekem: feke13@gmail.com ↗</a>
@@ -145,48 +165,80 @@
             </div>
         </section>
 
-        <h2 id="projektek" class="section-title">Kiemelt munkák</h2>
+        <h2 id="projektek" class="section-title">Projektek &amp; Rendszerek</h2>
         <div class="grid">
             <article class="card">
-                <div class="card-top">
-                    <h3>ProVap HI-Tech (provap.eu)</h3>
-                    <span class="tag">Laravel · Tailwind</span>
+                <div>
+                    <div class="card-top">
+                        <h3>Pollák E-Tabló</h3>
+                        <span class="tag">Web · Oktatás</span>
+                    </div>
+                    <p>
+                        A Szentesi Pollák Antal Technikum digitális E-tabló oldala, amely modern formában
+                        teszi elérhetővé a végzős osztályok tablóját és emlékeit.
+                    </p>
                 </div>
-                <p>
-                    Háromnyelvű (HU/EN/DE) nemzetközi termékbemutató és ajánlatkérő rendszer,
-                    GeoIP-alapú forgalmazó-ajánlóval, interaktív világtérképpel, egyedi admin felülettel és PDF-kezeléssel.
-                </p>
-                <a href="https://www.provap.eu" target="_blank" rel="noopener" class="card-link">Weboldal megtekintése ↗</a>
+                <a href="https://tablo.pollak.info" target="_blank" rel="noopener" class="card-link">tablo.pollak.info ↗</a>
             </article>
 
             <article class="card">
-                <div class="card-top">
-                    <h3>Egyedi webes rendszerek</h3>
-                    <span class="tag">Full-stack</span>
+                <div>
+                    <div class="card-top">
+                        <h3>ProVap HI-Tech</h3>
+                        <span class="tag">Laravel · Tailwind</span>
+                    </div>
+                    <p>
+                        Háromnyelvű (HU/EN/DE) nemzetközi termékbemutató és ajánlatkérő rendszer
+                        GeoIP-alapú forgalmazó-ajánlóval, interaktív térképpel és egyedi admin felülettel.
+                    </p>
                 </div>
-                <p>
-                    Gyors, mobilbarát és keresőoptimalizált weboldalak, adminisztrációs panelek,
-                    e-mail automatizmusok és meglévő rendszerek modernizálása az alapoktól.
-                </p>
-                <a href="#kapcsolat" class="card-link">Kérj ajánlatot ↗</a>
+                <a href="https://www.provap.eu" target="_blank" rel="noopener" class="card-link">provap.eu ↗</a>
+            </article>
+
+            <article class="card">
+                <div>
+                    <div class="card-top">
+                        <h3>Indikátor projekt</h3>
+                        <span class="tag">Belső rendszer</span>
+                    </div>
+                    <p>
+                        Intézményi belső indikátor- és adatkezelő projekt fejlesztése a
+                        Hódmezővásárhelyi SZC Szentesi Pollák Antal Technikum működésének támogatására.
+                    </p>
+                </div>
+                <span class="card-meta">Belső intézményi projekt</span>
+            </article>
+
+            <article class="card">
+                <div>
+                    <div class="card-top">
+                        <h3>Pollák Esport</h3>
+                        <span class="tag">Web · Esport</span>
+                    </div>
+                    <p>
+                        Iskolai és közösségi esport weboldal versenyek, csapatok és események
+                        átlátható kezeléséhez és megjelenítéséhez.
+                    </p>
+                </div>
+                <span class="card-meta">Közösségi / verseny platform</span>
             </article>
         </div>
 
-        <h2 id="technologiak" class="section-title">Technológiák</h2>
+        <h2 id="technologiak" class="section-title">Technológiák &amp; Területek</h2>
         <div class="skills">
             <span class="pill">PHP / Laravel</span>
             <span class="pill">JavaScript / React</span>
             <span class="pill">Tailwind CSS</span>
             <span class="pill">MySQL / SQLite</span>
             <span class="pill">REST API</span>
-            <span class="pill">Technikai SEO</span>
-            <span class="pill">Git / Deployment</span>
+            <span class="pill">Admin rendszerek</span>
+            <span class="pill">Oktatás &amp; Mentorálás</span>
         </div>
 
         <section id="kapcsolat" class="contact-box">
             <div>
-                <h2>Dolgozzunk együtt!</h2>
-                <p>Weboldalra, átalakításra vagy egyedi fejlesztésre van szükséged? Keress bátran.</p>
+                <h2>Kapcsolat &amp; Együttműködés</h2>
+                <p>Projektötlet, fejlesztés vagy szakmai megkeresés esetén keress bátran e-mailben vagy GitHubon.</p>
             </div>
             <div class="contact-actions">
                 <a href="mailto:feke13@gmail.com" class="btn btn-primary">feke13@gmail.com</a>
